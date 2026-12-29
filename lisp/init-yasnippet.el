@@ -26,7 +26,14 @@
 
 (use-package yasnippet
   :diminish yas-minor-mode
-  :hook (after-init . yas-global-mode)
+  :hook ((prog-mode . yas-minor-mode)
+         (text-mode . yas-minor-mode)
+         (conf-mode . yas-minor-mode)
+         (org-mode . yas-minor-mode)
+         (comint-mode . yas-minor-mode)
+         (eshell-mode . yas-minor-mode)
+         (shell-mode . yas-minor-mode)
+         (message-mode . yas-minor-mode))
   :config (use-package yasnippet-snippets))
 
 

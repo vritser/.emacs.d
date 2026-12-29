@@ -25,13 +25,34 @@
 ;;; Requires:
 
 (require 'init-const)
-(require 'restclient)
-(require 'navicat)
 
 ;;; Code:
 
-(with-eval-after-load 'restclient
-  (add-to-list 'auto-mode-alist '("\\.http\\'" . restclient-mode)))
+;; `navicat' and `clutch' are local checkouts without generated autoloads.
+;; Declare their entry points here so they load on first use instead of
+;; during every startup.
+(autoload 'navicat-mode "navicat" "Major mode for editing Navicat files." t)
+(add-to-list 'auto-mode-alist '("\\.nav\\'" . navicat-mode))
+
+(autoload 'clutch-mode "clutch" "Major mode for interactive database queries." t)
+(autoload 'clutch-query-console "clutch" nil t)
+(autoload 'clutch-switch-console "clutch" nil t)
+(autoload 'clutch-connect "clutch" nil t)
+(autoload 'clutch-repl "clutch" nil t)
+(autoload 'clutch-debug-mode "clutch" nil t)
+(autoload 'clutch-refresh-schema "clutch" nil t)
+(autoload 'clutch-switch-database "clutch" nil t)
+(autoload 'clutch-switch-schema "clutch" nil t)
+(autoload 'clutch-execute-dwim "clutch" nil t)
+(autoload 'clutch-execute-region "clutch" nil t)
+(autoload 'clutch-execute-buffer "clutch" nil t)
+(autoload 'clutch-copy-context-for-agent "clutch" nil t)
+(autoload 'clutch-prepare-ssh-host "clutch" nil t)
+(autoload 'clutch-jdbc-ensure-agent "clutch-db-jdbc" nil t)
+(add-to-list 'auto-mode-alist '("\\.mysql\\'" . clutch-mode))
+
+(use-package restclient
+  :mode ("\\.http\\'" . restclient-mode))
 
 (with-eval-after-load 'navicat
   (add-to-list 'auto-mode-alist '("\\.nav\\'" . navicat-mode))

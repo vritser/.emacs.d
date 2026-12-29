@@ -75,6 +75,9 @@
         org-edit-src-content-indentation 0
         org-agenda-files '("~/github/notebook/"))
 
+  :config
+  ;; These add-ons would pull in all of Org, so load them only once Org is
+  ;; actually used.  Export backends are selected here, before `ox' loads.
   (require 'org-tempo)
   (require 'org-protocol)
   (add-to-list 'org-modules 'org-tempo)
@@ -82,7 +85,6 @@
   (add-to-list 'org-export-backends 'md)
   (add-to-list 'org-export-backends 'hugo)
 
-  :config
   ;; Prettify UI
   (use-package org-bullets
     :hook (org-mode . org-bullets-mode))

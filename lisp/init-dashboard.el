@@ -25,6 +25,41 @@
 ;;; Code:
 
 (use-package dashboard
+    :preface
+    ;; These commands belong to this configuration, not the package, so define
+    ;; them before the deferred Dashboard package is loaded.
+    (defun open-dashboard ()
+      "Open the *dashboard* buffer and jump to the first widget."
+      (interactive)
+      (unless (featurep 'dashboard)
+        (require 'dashboard))
+      (delete-other-windows)
+
+      ;; Refresh dashboard buffer
+      (if (get-buffer dashboard-buffer-name)
+          (kill-buffer dashboard-buffer-name))
+      (dashboard-insert-startupify-lists)
+      (switch-to-buffer dashboard-buffer-name)
+
+      ;; Jump to the first section
+      (goto-char (point-min))
+      (dashboard-goto-recent-files))
+
+    (defun quit-dashboard ()
+      "Quit dashboard window."
+      (interactive)
+      (quit-window t))
+
+    (defun dashboard-goto-recent-files ()
+      "Go to recent files."
+      (interactive)
+      (funcall (local-key-binding "r")))
+
+    (defun dashboard-goto-projects ()
+      "Go to projects."
+      (interactive)
+      (funcall (local-key-binding "p")))
+
     :diminish (dashboard-mode page-break-lines-mode)
     :functions (nerd-icons-mdicon)
     :custom-face
@@ -84,38 +119,24 @@
           dashboard-footer-icon
           (if (icons-displayable-p)
               (nerd-icons-octicon "nf-oct-heart" :height 1.2 :face 'nerd-icons-lred)
-            (propertize ">" 'face 'dashboard-footer)))
-    (dashboard-setup-startup-hook)
-    :config
-    (defun open-dashboard ()
-      "Open the *dashboard* buffer and jump to the first widget."
-      (interactive)
-      (delete-other-windows)
+            (propertize ">" 'face 'dashboard-footer))))
 
-      ;; Refresh dashboard buffer
-      (if (get-buffer dashboard-buffer-name)
-          (kill-buffer dashboard-buffer-name))
-      (dashboard-insert-startupify-lists)
-      (switch-to-buffer dashboard-buffer-name)
+(defun my/dashboard-startup ()
+  "Load and display Dashboard after startup when no file was requested."
+  (when (and (not noninteractive)
+             (< (length command-line-args) 2))
+    (require 'dashboard)
+    (add-hook 'window-size-change-functions #'dashboard-resize-on-hook 100)
+    (dashboard-insert-startupify-lists)
+    (dashboard-initialize)))
 
-      ;; Jump to the first section
-      (goto-char (point-min))
-      (dashboard-goto-recent-files))
+(defun my/dashboard-schedule-startup ()
+  "Schedule Dashboard rendering once the startup work is complete."
+  (run-with-idle-timer 0.05 nil #'my/dashboard-startup))
 
-    (defun quit-dashboard ()
-      "Quit dashboard window."
-      (interactive)
-      (quit-window t))
-
-    (defun dashboard-goto-recent-files ()
-      "Go to recent files."
-      (interactive)
-      (funcall (local-key-binding "r")))
-
-    (defun dashboard-goto-projects ()
-      "Go to projects."
-      (interactive)
-      (funcall (local-key-binding "p"))))
+;; Render the startup screen after Emacs is otherwise idle so loading the
+;; Dashboard package and building its widgets do not block init.
+(add-hook 'emacs-startup-hook #'my/dashboard-schedule-startup)
 
 
 (provide 'init-dashboard)
