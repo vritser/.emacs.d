@@ -75,11 +75,6 @@
         eglot-autoshutdown t)      ; 项目 buffer 全关后自动下线服务器
 
   :config
-  ;; 默认列表已覆盖 js-mode/js-ts-mode/typescript-mode/css/java/go/python(scala 也有)，
-  ;; 唯独缺 js2-mode（js2-mode 不派生自 js-mode），补上并指定 language-id。
-  (add-to-list 'eglot-server-programs
-               '(((js2-mode :language-id "javascript"))
-                 . ("typescript-language-server" "--stdio")))
   ;; Java 用自定义启动函数：优先 PATH 里的 jdtls，其次 lsp-java 的缓存目录
   (add-to-list 'eglot-server-programs
                '(java-mode . my-eglot-jdtls-command))

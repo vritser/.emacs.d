@@ -61,7 +61,6 @@
 (require 'init-eglot)
 (require 'init-highlight)
 (require 'init-prog)
-(require 'init-js)
 (require 'init-scala)
 (require 'init-org)
 (require 'init-elfeed)
