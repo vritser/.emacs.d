@@ -103,11 +103,6 @@ point reaches the beginning or end of the buffer, stop there."
     (if (fboundp 'native-compile-async)
         (native-compile-async dir t))))
 
-(defun icons-displayable-p ()
-  "Return non-nil if icons are displayable."
-  (or (featurep 'nerd-icons)
-      (require 'nerd-icons nil t)))
-
 (defun org-haskell-highlight ()
   "Replace empty src block to haskell."
 (interactive)

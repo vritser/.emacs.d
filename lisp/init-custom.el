@@ -38,13 +38,6 @@
   :group 'convenience
   :link '(url-link :tag "Homepage" "https://github.com/vritser/.emacs.d"))
 
-(defcustom centaur-logo nil
-  "Set Centaur logo.  nil means the official logo.
-Used by `dashboard-startup-banner', see `init-dashboard'."
-  :group 'centaur
-  :type '(choice (const :tag "Official logo" nil)
-                 (file :tag "Logo image")))
-
 (defcustom centaur-full-name "vritser"
   "Set user full name."
   :group 'centaur

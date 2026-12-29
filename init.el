@@ -37,7 +37,6 @@
 (require 'init-package)
 (require 'init-base)
 (require 'init-funcs)
-(require 'init-dashboard)
 
 (require 'init-thing-edit)
 (require 'init-tools)
