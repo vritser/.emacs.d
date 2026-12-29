@@ -112,10 +112,7 @@
   :functions (list-colors-duplicates consult-colors--web-list)
   :bind (;; C-c bindings in `mode-specific-map'
          ("C-c M-x" . consult-mode-command)
-         ("C-c h"   . consult-history)
-         ("C-c k"   . consult-kmacro)
          ("C-c i"   . consult-info)
-         ("C-c r"   . consult-ripgrep)
          ("C-c T"   . consult-theme)
          ("C-."     . consult-imenu)
 
