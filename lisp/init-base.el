@@ -165,6 +165,30 @@
     (setq show-trailing-whitespace t)
     (add-hook 'before-save-hook #'delete-trailing-whitespace nil t)))
 
+;; Editing defaults
+(setq make-backup-files nil)
+(setq auto-save-default nil)
+(setq help-window-select t)
+(setq-default tab-width 2
+              indent-tabs-mode nil)
+
+;; Let help window display at bottom
+(add-to-list 'display-buffer-alist
+             `("*Help*"
+               (display-buffer-at-bottom)))
+(add-to-list 'display-buffer-alist
+             `("*Buffer List*"
+               (display-buffer-same-window)))
+
+(use-package delsel
+  :ensure nil
+  :hook (after-init . delete-selection-mode))
+
+(use-package hungry-delete
+  :diminish
+  :hook (after-init . global-hungry-delete-mode)
+  :config (setq-default hungry-delete-chars-to-skip " \t\n\r\f\v"))
+
 ;; Mouse & Smooth Scroll
 ;; Scroll one line at a time (less "jumpy" than defaults)
 (when (display-graphic-p)

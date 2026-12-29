@@ -67,8 +67,8 @@
 (declare-function xah-fly-keys "xah-fly-keys" (&optional arg))
 (declare-function xah-new-empty-buffer "xah-fly-keys")
 (declare-function xah-fly-command-mode-activate "xah-fly-keys")
-(declare-function v-open-line-indent "init-v")
-(declare-function v-down-2-lines "init-v")
+(declare-function v-open-line-indent "init-funcs")
+(declare-function v-down-2-lines "init-funcs")
 
 (defvar xah-fly-command-map)
 (defvar xah-fly-insert-map)

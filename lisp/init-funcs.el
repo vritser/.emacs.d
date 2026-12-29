@@ -243,5 +243,69 @@ point reaches the beginning or end of the buffer, stop there."
        (featurep 'childframe)))
 
 
+;; Editing helpers
+(defun v-newline ()
+  "Newline and auto indent when match pairs."
+  (interactive)
+  (let ((break-open-pair (or (and (looking-back "{") (looking-at "}"))
+                             (and (looking-back ">") (looking-at "<"))
+                             (and (looking-back "(") (looking-at ")"))
+                             (and (looking-back "\\[") (looking-at "\\]")))))
+    (when break-open-pair
+      (save-excursion
+        (newline)
+        (indent-for-tab-command)))
+    (newline-and-indent)))
+
+(defun v-smart-open-line ()
+  "Smart open line."
+  (interactive)
+  (move-end-of-line nil)
+  (newline-and-indent))
+
+(defun v-down-2-lines ()
+  "Jump out curly."
+  (interactive)
+  (forward-line)
+  (move-end-of-line nil)
+  (newline-and-indent))
+
+(defun v-open-line-indent ()
+  "Open line then indent."
+  (interactive)
+  (if (looking-at ".+")
+      (progn
+        (move-beginning-of-line nil)
+        (newline)
+        (forward-line -1))
+    (save-excursion
+      (newline)))
+
+  (indent-according-to-mode))
+
+(defalias 'lml 'list-matching-lines)
+
+;; Keybindings
+(global-set-key (kbd "M-i") 'beginning-of-defun)
+(global-set-key (kbd "M-k") 'end-of-defun)
+
+(global-set-key (kbd "C-j") 'v-smart-open-line)
+(global-set-key (kbd "RET") 'v-newline)
+
+(global-set-key [C-tab] #'(lambda ()
+                                 (interactive)
+                                 (switch-to-buffer (other-buffer))))
+
+(global-set-key (kbd "M-j") 'capitalize-dwim)
+;; imenu keymap
+(global-set-key (kbd "M-m") 'consult-imenu)
+
+;; avy keymap
+(global-set-key (kbd "M-c") 'avy-goto-char-timer)
+(global-set-key (kbd "M-l") 'avy-goto-line)
+
+(global-set-key (kbd "s-g") 'magit-status)
+
+
 (provide 'init-funcs)
 ;;; init-funcs.el ends here

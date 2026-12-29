@@ -52,7 +52,6 @@
 (require 'init-completion)
 (require 'init-ui)
 (require 'init-modeline)
-(require 'init-v)
 
 (require 'init-yasnippet)
 (require 'init-awesome-pair)
