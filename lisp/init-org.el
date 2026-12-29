@@ -108,10 +108,6 @@
   (use-package toc-org
     :hook (org-mode . toc-org-mode))
 
-  ;; Preview
-  (use-package org-preview-html
-    :diminish)
-
   (use-package ox-hugo
     :after ox)
 

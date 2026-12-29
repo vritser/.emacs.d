@@ -28,8 +28,6 @@
 ;; Prefer two-space indentation for JS/JSON buffers
 (setq js-indent-level 2)
 
-(use-package json-mode)
-
 (use-package json-ts-mode
   :ensure nil
   :mode "\\.json\\'")

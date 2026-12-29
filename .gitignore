@@ -32,3 +32,12 @@ tramp
 tutorial/
 url/
 /.agent-shell/
+
+# Generated or local runtime state
+*~
+/temp/
+/tree-sitter/
+/elpet/state.json
+/emacs-pet/state.json
+/projects.eld
+/clutch/
