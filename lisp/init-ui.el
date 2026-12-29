@@ -34,6 +34,9 @@
 (scroll-bar-mode 0)
 (menu-bar-mode 0)
 
+;; Remove the left and right fringes (including wrap-arrow indicators).
+(fringe-mode 0)
+
 ;; Turn off alarms completely
 (setq ring-bell-function 'ignore)
 
