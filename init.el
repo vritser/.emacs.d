@@ -24,6 +24,12 @@
 
 ;;; Code:
 
+;; Start directly in a clean *scratch* buffer without the GNU Emacs banner.
+;; The echo-area suppression must stay as a literal setq of the login name.
+(setq inhibit-startup-screen t)
+(setq inhibit-startup-echo-area-message "ed")
+(setq initial-scratch-message nil)
+
 (defun add-subdirs-to-load-path (dir)
   "Recursive add `DIR` to `load-path'."
   (let ((default-directory (file-name-as-directory dir)))
