@@ -45,7 +45,7 @@
 ;;
 ;; ## 与 lsp-mode 的行为差异
 ;;
-;;    - 诊断走内置 flymake（不是 flycheck）；flycheck 仍可保留跑 eslint 等非 LSP 检查。
+;;    - 诊断走内置 Flymake。
 ;;    - 无 lsp-ui-peek：定义/引用跳转回落到内置 xref（eglot 自动接管 M-./M-?）。
 ;;    - 代码操作（code action）用 M-RET，organize imports 用
 ;;      eglot-code-action-organize-imports（Emacs 30+ 自带）。

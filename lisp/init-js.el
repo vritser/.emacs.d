@@ -41,12 +41,6 @@
         ;; Don't mishighlight shebang lines
         js2-skip-preprocessor-directives t
         css-indent-offset 2
-        ;; let flycheck handle this
-        js2-mode-show-parse-errors nil
-        js2-mode-show-strict-warnings nil
-        ;; Flycheck provides these features, so disable them: conflicting with
-        ;; the eslint settings.
-        js2-strict-missing-semi-warning nil
         ;; maximum fontification
         js2-highlight-level 3
         js2-idle-timer-delay 0.1))

@@ -64,7 +64,6 @@
 (require 'init-js)
 (require 'init-scala)
 (require 'init-org)
-(require 'init-flycheck)
 (require 'init-elfeed)
 
 (put 'downcase-region 'disabled nil)
