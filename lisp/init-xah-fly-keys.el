@@ -81,8 +81,6 @@
 
 ;;; Options (must precede loading xah-fly-keys)
 
-(setq xah-fly-use-control-key t)        ; keep C-a/C-n/C-o/... editing keys
-(setq xah-fly-use-meta-key nil)         ; leave M-* bindings alone
 (setq xah-fly-command-mode-hl-line nil) ; hl-line stays on, see init-highlight.el
 ;; keep the cursor color of the current theme (upstream defaults are
 ;; red in command mode, gray in insert mode)

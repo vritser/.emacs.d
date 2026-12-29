@@ -39,12 +39,6 @@
              `("*Buffer List*"
                (display-buffer-same-window)))
 
-;; (add-to-list 'display-buffer-alist
-;;              '("^CAPTURE.*org$" . ((display-buffer-reuse-window
-;;                                     display-buffer-pop-up-window)
-;;                                    . ((inhibit-duplicate-buffer . t)
-;;                                       (inhibit-same-window      . t)))))
-
 (use-package delsel
   :ensure nil
   :hook (after-init . delete-selection-mode))
@@ -93,31 +87,7 @@
 
   (indent-according-to-mode))
 
-(defun v-backward-paragraph ()
-  "Move backward to  beginning of paragraph."
-  (interactive "p")
-  (forward-paragraph prefix-numeric-value))
-
-(defun get-frame-name (&optional frame)
-  "Return the string that names FRAME (a frame).  Default is selected frame."
-  (unless frame (setq frame  (selected-frame)))
-  (if (framep frame)
-      (cdr (assq 'name (frame-parameters frame)))
-    (error "Function `get-frame-name': Argument not a frame: `%s'" frame)))
-
-;; (set-frame-name "EDIT")
-
-;; (progn
-;;   (make-frame '((name . "TERM")))
-;;   (select-frame-by-name "EDIT")
-;;   (vterm))
-
-;; (assq 'name (frame-parameters (selected-frame)))
-;; (global-set-key (kbd "C-`") (lambda () (interactive) (select-frame-by-name "TERM")))
-
-(defalias 'fmt 'lsp-format-buffer)
 (defalias 'lml 'list-matching-lines)
-(defalias 'rg 'counsel-rg)
 
 
 ;; Keybindings
@@ -125,18 +95,11 @@
 (global-set-key (kbd "M-k") 'end-of-defun)
 
 (global-set-key (kbd "C-j") 'v-smart-open-line)
-;; (global-set-key (kbd "C-m") 'v-down-2-lines)
 (global-set-key (kbd "RET") 'v-newline)
-;; (global-set-key (kbd "C-o") 'v-open-line-indent)
-;; (global-set-key (kbd "C-a") 'back-to-indentation)
-
-;; (global-set-key (kbd "C-x d") 'v-dired-open-dir)
-;; (global-set-key (kbd "C-x C-d") 'v-dired-open-dir)
 
 (global-set-key [C-tab] #'(lambda ()
                                  (interactive)
                                  (switch-to-buffer (other-buffer))))
-                                 ;;(switch-to-buffer (other-buffer (current-buffer) 1))))
 
 (global-set-key (kbd "M-j") 'capitalize-dwim)
 ;; imenu keymap
@@ -147,19 +110,6 @@
 (global-set-key (kbd "M-l") 'avy-goto-line)
 
 (global-set-key (kbd "s-g") 'magit-status)
-;; snails
-;; (global-set-key (kbd "C-c C-s") 'snails)
-
-
-;; erc proxy
-;; (setq socks-noproxy '("localhost"))
-;; (require 'socks)
-;; (setq erc-server-connect-function 'socks-open-network-stream)
-;; (setq url-gateway-method 'socks)
-;; (setq socks-server (list "My socks server" "127.0.0.1" 1086 5))
-
 
 (provide 'init-v)
 ;;; init-v.el ends here
-;; (setq comp-async-jobs-number 8)
-;; (native-compile-async "~/.emacs.d/elpa" t t)

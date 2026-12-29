@@ -168,17 +168,14 @@
 ;; Mouse & Smooth Scroll
 ;; Scroll one line at a time (less "jumpy" than defaults)
 (when (display-graphic-p)
-  (setq mouse-wheel-scroll-amount '(1 ((shift) . 1))
-        mouse-wheel-progressive-speed nil))
+  (setq mouse-wheel-scroll-amount '(1 ((shift) . 1))))
 (setq scroll-step 1
-      scroll-margin 0
       scroll-conservatively 100000)
 
 ;; Misc
 (setq-default fill-column 80)
 (fset 'yes-or-no-p 'y-or-n-p)
-(setq visible-bell t
-      inhibit-compacting-font-caches t) ; Don’t compact font caches during GC.
+(setq inhibit-compacting-font-caches t) ; Don’t compact font caches during GC.
 
 ;; Fullscreen
 ;; WORKAROUND: To address blank screen issue with child-frame in fullscreen

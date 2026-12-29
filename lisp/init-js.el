@@ -25,8 +25,14 @@
 ;;; Code:
 
 
-;; JSON mode
+;; Prefer two-space indentation for JS/JSON buffers
+(setq js-indent-level 2)
+
 (use-package json-mode)
+
+(use-package json-ts-mode
+  :ensure nil
+  :mode "\\.json\\'")
 
 (use-package js2-mode
   :mode "\\.js\\'"
@@ -36,19 +42,15 @@
   (setq js-chain-indent t
         ;; Don't mishighlight shebang lines
         js2-skip-preprocessor-directives t
-        javascript-indent-level 2
-        js-indent-level 2
         css-indent-offset 2
         ;; let flycheck handle this
         js2-mode-show-parse-errors nil
         js2-mode-show-strict-warnings nil
         ;; Flycheck provides these features, so disable them: conflicting with
         ;; the eslint settings.
-        js2-strict-trailing-comma-warning nil
         js2-strict-missing-semi-warning nil
         ;; maximum fontification
         js2-highlight-level 3
-        js2-highlight-external-variables t
         js2-idle-timer-delay 0.1))
 
 (use-package typescript-mode

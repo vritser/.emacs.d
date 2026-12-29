@@ -27,9 +27,6 @@
 (use-package doom-themes
   :init (load-theme 'doom-one))
 
-;; (use-package nano-theme
-;;   :init (load-theme 'nano-dark))
-
 (use-package nerd-icons)
 
 ;; Hiden bars
@@ -37,21 +34,9 @@
 (scroll-bar-mode 0)
 (menu-bar-mode 0)
 
-;; Hiden titlebar
-;; (set-frame-parameter (car (frame-list)) 'undecorated t)
-
-;; (setq ns-transparent-titlebar t)
-;; (setq ns-appearance t)
-
 ;; Turn off alarms completely
 (setq ring-bell-function 'ignore)
 
-;; Fullscreen emacs
-;; (toggle-frame-fullscreen)
-;; (require 'frame-maximize)
-;; (toggle-frame-maximized)
-;; (add-hook 'window-setup-hook 'toggle-frame-maximized t)
-;; (add-hook 'after-make-frame-functions 'toggle-frame-maximized)
 ;; Set
 (set-face-attribute 'default nil
 		    :height 160
@@ -66,27 +51,9 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Compilation mode
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Convert shell escapes to  color
-;; (add-hook 'compilation-filter-hook
-          ;; (lambda () (ansi-color-apply-on-region (point-min) (point-max))))
-
-;; (setq-default default-text-properties '(line-spacing 0.20 line-height 1.20))
 (set-face-attribute 'font-lock-function-name-face nil
                     :height 180
                     :weight 'bold)
-
-(set-frame-parameter (selected-frame) 'alpha (list 100 100))
-
-(use-package doom-modeline
-  :hook (after-init . doom-modeline-mode)
-  :custom
-  (doom-modeline-icon t)
-  (doom-modeline-major-mode-icon t)
-  :config
-  (setq doom-modeline-buffer-file-name-style 'file-name
-        doom-modeline-height 8
-        doom-modeline-project-detection 'projectile
-        doom-modeline-minor-modes nil))
 
 (provide 'init-ui)
 ;;; init-ui.el ends here

@@ -365,7 +365,7 @@ targets."
 ;; Auto completion
 (use-package corfu
   :autoload (corfu-quit consult-completion-in-region)
-  :functions (persistent-scratch-save corfu-move-to-minibuffer)
+  :functions (corfu-move-to-minibuffer)
   :custom
   (corfu-auto t)
   (corfu-auto-prefix 2)
@@ -389,7 +389,6 @@ targets."
   :config
   ;;Quit completion before saving
   (add-hook 'before-save-hook #'corfu-quit)
-  (advice-add #'persistent-scratch-save :before #'corfu-quit)
 
   ;; Move completions to minibuffer
   (defun corfu-move-to-minibuffer ()
@@ -444,10 +443,6 @@ targets."
   ;; (add-to-list 'completion-at-point-functions #'cape-abbrev)
 
   ;; Make these capfs composable.
-  ;; Use cape-wrap-buster for LSP to bust cache on input changes
-  (advice-add 'lsp-completion-at-point :around #'cape-wrap-buster)
-  (advice-add 'lsp-completion-at-point :around #'cape-wrap-noninterruptible)
-  (advice-add 'lsp-completion-at-point :around #'cape-wrap-nonexclusive)
   (advice-add 'comint-completion-at-point :around #'cape-wrap-nonexclusive)
   ;; Do NOT wrap eglot with cape-wrap-buster: combined with `orderless'
   ;; (and corfu), the buster re-invokes the capf mid-completion, which
