@@ -48,7 +48,6 @@
 (require 'init-tools)
 (require 'init-xah-fly-keys)
 (require 'init-project)
-(require 'init-agent-shell)
 
 (require 'init-completion)
 (require 'init-ui)
