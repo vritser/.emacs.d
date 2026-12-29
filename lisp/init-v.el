@@ -140,7 +140,7 @@
 
 (global-set-key (kbd "M-j") 'capitalize-dwim)
 ;; imenu keymap
-(global-set-key (kbd "M-m") 'counsel-imenu)
+(global-set-key (kbd "M-m") 'consult-imenu)
 
 ;; avy keymap
 (global-set-key (kbd "M-c") 'avy-goto-char-timer)
