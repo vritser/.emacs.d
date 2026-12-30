@@ -40,14 +40,6 @@
 ;; Turn off alarms completely
 (setq ring-bell-function 'ignore)
 
-;; Set
-(set-face-attribute 'default nil
-		    :height 160
-		    :family "Monaco"
-		    :weight 'normal
-		    :width 'normal)
-
-
 (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
 (add-to-list 'default-frame-alist '(ns-appearance . dark))
 
