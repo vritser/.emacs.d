@@ -41,5 +41,19 @@
 
 (use-package lua-mode)
 
+;;
+;; Scala
+;;
+(use-package scala-mode
+  :mode "\\.s\\(cala\\|bt\\)$")
+
+;; Metals returns jar:file: URIs for definitions in library sources.
+(use-package jarchive
+  :ensure t
+  :after scala-mode
+  :demand t
+  :config
+  (jarchive-mode 1))
+
 (provide 'init-prog)
 ;;; init-prog.el ends here
