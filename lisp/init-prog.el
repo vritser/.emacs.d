@@ -39,23 +39,7 @@
   :init
   (setq-default prettify-symbols-unprettify-at-point 'right-edge))
 
-;;
-;; (use-package elisp-mode)
 (use-package lua-mode)
-;; (use-package haskell-mode)
-
-;;
-;; (use-package csv-mode)
-;; (use-package dockerfile-mode)
-;; (use-package protobuf-mode
-;;   :mode ".proto$")
-;; (use-package docker-compose-mode
-;;   :defer t)
-
-(use-package subword
-  :ensure nil
-  :bind (("M-r" . subword-forward))
-  :commands (subword-forward subword-backward))
 
 (provide 'init-prog)
 ;;; init-prog.el ends here

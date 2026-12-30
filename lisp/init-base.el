@@ -105,26 +105,21 @@
                                               extended-command-history)
               savehist-autosave-interval 300))
 
+;; Editing defaults
+(defun enable-trailing-whitespace ()
+  "Highlight trailing whitespace in this buffer and delete it on save."
+  (setq-local show-trailing-whitespace t)
+  (add-hook 'before-save-hook #'delete-trailing-whitespace nil t))
+
 (use-package simple
   :ensure nil
-  :hook ((window-setup . size-indication-mode)
-         ((prog-mode markdown-mode conf-mode) . enable-trailing-whitespace))
+  :hook ((prog-mode markdown-mode conf-mode) . enable-trailing-whitespace)
   :init
-  (setq column-number-mode t
-        ;; line-number-mode t
-        ;; kill-whole-line t               ; Kill line including '\n'
-        line-move-visual nil
+  (setq line-move-visual nil
         track-eol t                     ; Keep cursor at end of lines. Require line-move-visual is nil.
-        set-mark-command-repeat-pop t)  ; Repeating C-SPC after popping mark pops it again
+        set-mark-command-repeat-pop t)  ; Repeated C-SPC keeps popping the mark.
+  (setq-default show-trailing-whitespace nil))
 
-  ;; Visualize TAB, (HARD) SPACE, NEWLINE
-  (setq-default show-trailing-whitespace nil) ; Don't show trailing whitespace by default
-  (defun enable-trailing-whitespace ()
-    "Show trailing spaces and delete on saving."
-    (setq show-trailing-whitespace t)
-    (add-hook 'before-save-hook #'delete-trailing-whitespace nil t)))
-
-;; Editing defaults
 (setq make-backup-files nil)
 (setq auto-save-default nil)
 (setq help-window-select t)
@@ -147,6 +142,11 @@
   :diminish
   :hook (after-init . global-hungry-delete-mode)
   :config (setq-default hungry-delete-chars-to-skip " \t\n\r\f\v"))
+
+(use-package subword
+  :ensure nil
+  :bind (("M-r" . subword-forward))
+  :commands (subword-forward subword-backward))
 
 ;; Mouse & Smooth Scroll
 ;; Scroll one line at a time (less "jumpy" than defaults)
