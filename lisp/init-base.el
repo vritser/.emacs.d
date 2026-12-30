@@ -69,20 +69,6 @@
 (setq locale-coding-system 'utf-8
       default-process-coding-system '(utf-8 . utf-8))
 
-;; Environment
-
-;; exec-path-from-shell: only needed on macOS (when path not injected) and Linux
-(when (or (and sys/mac-x-p
-               (not (bound-and-true-p ns-emacs-plus-injected-path)))
-          sys/linuxp)
-  (use-package exec-path-from-shell
-    :ensure t
-    :init
-    (setq exec-path-from-shell-variables '("PATH" "MANPATH" "JAVA_HOME")
-          exec-path-from-shell-arguments '("-l"))
-    (message "init shell variables")
-    (exec-path-from-shell-initialize)))
-
 ;; Start server
 (use-package server
   :ensure nil
@@ -118,13 +104,6 @@
                                               regexp-search-ring
                                               extended-command-history)
               savehist-autosave-interval 300))
-
-(use-package time
-  :ensure nil
-  :unless (display-graphic-p)
-  :hook (after-init . display-time-mode)
-  :init (setq display-time-24hr-format t
-              display-time-day-and-date t))
 
 (use-package simple
   :ensure nil
