@@ -34,38 +34,18 @@
    (require 'init-const)
    (require 'init-custom))
 
-;; Compatibility
-(unless (fboundp 'caadr)
-  (defun caadr (x)
-    "Return the `car' of the `car' of the `cdr' of X."
-    (declare (compiler-macro internal--compiler-macro-cXXr))
-    (car (car (cdr x)))))
-
 ;; Personal information
 (setq user-full-name "vritser")
 (setq user-mail-address "vritser@gmail.com")
 
 ;; Key Modifiers
 (with-no-warnings
-  (cond
-   (sys/win32p
+  (when sys/win32p
     ;; make PC keyboard's Win key or other to type Super or Hyper
     ;; (setq w32-pass-lwindow-to-system nil)
     (setq w32-lwindow-modifier 'super     ; Left Windows key
           w32-apps-modifier 'hyper)       ; Menu/App key
-    (w32-register-hot-key [s-t]))
-   ((and sys/macp (eq window-system 'mac))
-    ;; Compatible with Emacs Mac port
-    (setq mac-option-modifier 'meta
-          mac-command-modifier 'super)
-    (bind-keys ([(super a)] . mark-whole-buffer)
-               ([(super c)] . kill-ring-save)
-               ([(super l)] . goto-line)
-               ([(super q)] . save-buffers-kill-emacs)
-               ([(super s)] . save-buffer)
-               ([(super v)] . yank)
-               ([(super w)] . delete-frame)
-               ([(super z)] . undo)))))
+    (w32-register-hot-key [s-t])))
 
 ;; Encoding
 ;; UTF-8 as the default coding system
@@ -203,7 +183,7 @@
 
 ;; Fullscreen
 ;; WORKAROUND: To address blank screen issue with child-frame in fullscreen
-(when (and sys/mac-x-p emacs/>=26p)
+(when sys/mac-x-p
   (add-hook 'window-setup-hook (lambda ()
                                  (setq ns-use-native-fullscreen nil))))
 (bind-keys ("C-<f11>" . toggle-frame-fullscreen)

@@ -22,10 +22,6 @@
 
 ;;
 
-;;; Requires:
-
-(require 'init-const)
-
 ;;; Code:
 
 (use-package restclient
@@ -40,12 +36,10 @@
         youdao-dictionary-use-chinese-word-segmentation t) ; 中文分词
 
   (defun my-youdao-search-at-point ()
-    "Search word at point and display result with `posframe', `pos-tip', or buffer."
+    "Search word at point and display the result with `posframe' or a buffer."
     (interactive)
     (if (display-graphic-p)
-        (if emacs/>=26p
-            (youdao-dictionary-search-at-point-posframe)
-        (youdao-dictionary-search-at-point-tooltip))
+        (youdao-dictionary-search-at-point-posframe)
       (youdao-dictionary-search-at-point))))
 
 (use-package visual-regexp)

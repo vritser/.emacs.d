@@ -30,10 +30,6 @@
 
 ;;; Code:
 
-(defconst centaur-homepage
-  "https://github.com/seagle0128/.emacs.d"
-  "The Github page of Centaur Emacs.")
-
 (defconst sys/win32p
   (eq system-type 'windows-nt)
   "Are we running on a WinTel system?")
@@ -49,10 +45,6 @@
 (defconst sys/mac-x-p
   (and (display-graphic-p) sys/macp)
   "Are we running under X on a Mac system?")
-
-(defconst emacs/>=26p
-  (>= emacs-major-version 26)
-  "Emacs is 26 or above.")
 
 (provide 'init-const)
 
