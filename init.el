@@ -56,7 +56,6 @@
 (require 'init-yasnippet)
 (require 'init-awesome-pair)
 
-(require 'init-go)
 (require 'init-eglot)
 (require 'init-highlight)
 (require 'init-prog)
