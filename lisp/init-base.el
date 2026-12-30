@@ -122,17 +122,8 @@
 
 (setq make-backup-files nil)
 (setq auto-save-default nil)
-(setq help-window-select t)
 (setq-default tab-width 2
               indent-tabs-mode nil)
-
-;; Let help window display at bottom
-(add-to-list 'display-buffer-alist
-             `("*Help*"
-               (display-buffer-at-bottom)))
-(add-to-list 'display-buffer-alist
-             `("*Buffer List*"
-               (display-buffer-same-window)))
 
 (use-package delsel
   :ensure nil
@@ -148,28 +139,10 @@
   :bind (("M-r" . subword-forward))
   :commands (subword-forward subword-backward))
 
-;; Mouse & Smooth Scroll
-;; Scroll one line at a time (less "jumpy" than defaults)
-(when (display-graphic-p)
-  (setq mouse-wheel-scroll-amount '(1 ((shift) . 1))))
-(setq scroll-step 1
-      scroll-conservatively 100000)
-
 ;; Misc
 (setq-default fill-column 80)
 (fset 'yes-or-no-p 'y-or-n-p)
 (setq inhibit-compacting-font-caches t) ; Don’t compact font caches during GC.
-
-;; Fullscreen
-;; WORKAROUND: To address blank screen issue with child-frame in fullscreen
-(when sys/mac-x-p
-  (add-hook 'window-setup-hook (lambda ()
-                                 (setq ns-use-native-fullscreen nil))))
-(bind-keys ("C-<f11>" . toggle-frame-fullscreen)
-           ("C-s-f" . toggle-frame-fullscreen) ; Compatible with macOS
-           ("S-s-<return>" . toggle-frame-fullscreen)
-           ("M-S-<return>" . toggle-frame-fullscreen))
-
 
 (provide 'init-base)
 ;;; init-base.el ends here

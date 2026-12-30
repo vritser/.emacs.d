@@ -1,4 +1,4 @@
-;;; init-ui.el ---                                   -*- lexical-binding: t; -*-
+;;; init-ui.el --- Configure frames, windows and text display -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2020  vritser
 
@@ -19,30 +19,50 @@
 ;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ;;; Commentary:
-
 ;;
+;; Global display settings.  The default font is set in early-init.el
+;; before the first graphical frame is created.
 
 ;;; Code:
 
+(eval-when-compile
+  (require 'init-const))
+
 (use-package nerd-icons)
 
-;; Hiden bars
+;; Frame appearance
 (tool-bar-mode 0)
 (scroll-bar-mode 0)
 (menu-bar-mode 0)
-
-;; Remove the left and right fringes (including wrap-arrow indicators).
 (fringe-mode 0)
-
-;; Turn off alarms completely
 (setq ring-bell-function 'ignore)
 
 (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
 (add-to-list 'default-frame-alist '(ns-appearance . dark))
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Compilation mode
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Avoid blank child frames in native macOS fullscreen.
+(when sys/mac-x-p
+  (add-hook 'window-setup-hook
+            (lambda () (setq ns-use-native-fullscreen nil))))
+
+(bind-keys ("C-<f11>" . toggle-frame-fullscreen)
+           ("C-s-f" . toggle-frame-fullscreen)
+           ("S-s-<return>" . toggle-frame-fullscreen)
+           ("M-S-<return>" . toggle-frame-fullscreen))
+
+;; Window placement
+(setq help-window-select t)
+(add-to-list 'display-buffer-alist '("*Help*" (display-buffer-at-bottom)))
+(add-to-list 'display-buffer-alist '("*Buffer List*" (display-buffer-same-window)))
+
+;; Scrolling
+(when (display-graphic-p)
+  (setq mouse-wheel-scroll-amount '(1 ((shift) . 1))))
+(setq scroll-step 1
+      scroll-conservatively 100000)
+
+;; Text display
+(setq-default prettify-symbols-unprettify-at-point 'right-edge)
 (set-face-attribute 'font-lock-function-name-face nil
                     :height 180
                     :weight 'bold)
