@@ -75,34 +75,6 @@ point reaches the beginning or end of the buffer, stop there."
   (find-alternate-file ".."))
 
 ;; Misc
-(defun byte-compile-elpa ()
-  "Compile packages in elpa directory. Useful if you switch Emacs versions."
-  (interactive)
-  (if (fboundp 'async-byte-recompile-directory)
-      (async-byte-recompile-directory package-user-dir)
-    (byte-recompile-directory package-user-dir 0 t)))
-
-(defun byte-compile-site-lisp ()
-  "Compile packages in site-lisp directory."
-  (interactive)
-  (let ((dir (locate-user-emacs-file "site-lisp")))
-    (if (fboundp 'async-byte-recompile-directory)
-        (async-byte-recompile-directory dir)
-      (byte-recompile-directory dir 0 t))))
-
-(defun native-compile-elpa ()
-  "Native-compile packages in elpa directory."
-  (interactive)
-  (if (fboundp 'native-compile-async)
-      (native-compile-async package-user-dir t)))
-
-(defun native-compile-site-lisp ()
-  "Native compile packages in site-lisp directory."
-  (interactive)
-  (let ((dir (locate-user-emacs-file "site-lisp")))
-    (if (fboundp 'native-compile-async)
-        (native-compile-async dir t))))
-
 (defun org-haskell-highlight ()
   "Replace empty src block to haskell."
 (interactive)
@@ -121,7 +93,7 @@ point reaches the beginning or end of the buffer, stop there."
            (http (concat name ".http")))
       (if (buffer-live-p (get-buffer http))
           (switch-to-buffer http)
-        (find-file (f-join default-directory http))))))
+        (find-file (expand-file-name http default-directory))))))
 (global-set-key (kbd "C-c j") 'v-jump-to-http)
 
 ;;
