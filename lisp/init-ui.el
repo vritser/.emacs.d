@@ -67,5 +67,16 @@
                     :height 180
                     :weight 'bold)
 
+;; Parenthesis highlighting
+(use-package paren
+  :ensure nil
+  :hook (after-init . show-paren-mode)
+  :init (setq show-paren-when-point-inside-paren t
+              show-paren-when-point-in-periphery t))
+
+(use-package paren-face
+  :init (setq paren-face-regexp "[][(){}]")
+  :hook (after-init . global-paren-face-mode))
+
 (provide 'init-ui)
 ;;; init-ui.el ends here

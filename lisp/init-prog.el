@@ -41,6 +41,13 @@
 
 (use-package lua-mode)
 
+(use-package highlight-indent-guides
+  :ensure nil
+  :hook (prog-mode . highlight-indent-guides-mode)
+  :init (setq highlight-indent-guides-method 'character
+              highlight-indent-guides-auto-enabled t
+              highlight-indent-guides-responsive 'top))
+
 ;;
 ;; Scala
 ;;
