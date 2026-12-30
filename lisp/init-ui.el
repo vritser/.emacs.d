@@ -24,9 +24,6 @@
 
 ;;; Code:
 
-(use-package doom-themes
-  :init (load-theme 'doom-one))
-
 (use-package nerd-icons)
 
 ;; Hiden bars
